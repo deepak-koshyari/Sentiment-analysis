@@ -170,3 +170,4 @@ After fine-tuning, call `POST /model/reload` to switch to the custom model insta
 | Macro F1 | ~70–73% |
 | Inference (GPU) | < 20ms / text |
 | Inference (CPU) | < 200ms / text |
+# Sentiment-analysis
