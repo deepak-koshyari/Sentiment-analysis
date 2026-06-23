@@ -1,0 +1,15 @@
+=== Diagnose Start ===
+[OK]  os/sys
+[OK]  numpy
+[OK]  torch base
+[OK]  torch cuda → CUDA=True, version=2.5.1+cu121
+[OK]  dotenv
+[OK]  pydantic
+[OK]  transformers
+[OK]  datasets
+[OK]  evaluate
+[OK]  accelerate
+[OK]  src.config
+[OK]  src.dataset
+[OK]  src.train
+=== Diagnose End ===

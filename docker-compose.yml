@@ -1,0 +1,42 @@
+version: "3.9"
+
+services:
+  # ── FastAPI Inference API ─────────────────────────────────────────────────
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sentiment_api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./saved_model:/app/saved_model  # Mount fine-tuned model (if available)
+    environment:
+      - PYTHONPATH=/app
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c",
+             "import requests; requests.get('http://localhost:8000/health').raise_for_status()"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  # ── Streamlit Demo UI ─────────────────────────────────────────────────────
+  demo:
+    image: python:3.11-slim
+    container_name: sentiment_demo
+    working_dir: /app
+    volumes:
+      - .:/app
+    command: >
+      sh -c "pip install streamlit plotly requests -q &&
+             streamlit run app_demo.py --server.port 8501 --server.address 0.0.0.0"
+    ports:
+      - "8501:8501"
+    environment:
+      - PYTHONPATH=/app
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
